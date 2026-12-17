@@ -59,6 +59,10 @@ Follow these steps to get your local LLM running in Colab and accessible via pub
    - You should see the message: **“Ollama is running”**
    - This confirms the API is live and ready to be used from tools like **curl** or **ROO Code in VS Code**
 
+### Context length for VS Code agent requests
+
+The notebook configures Ollama with a 32K-token context window. VS Code agent integrations may send long system prompts and tool definitions, so they can exceed the context limit even when a short request such as `2+2` works through Postman. If you change `OLLAMA_CONTEXT_LENGTH`, restart the Ollama server (or rerun the notebook from the beginning) for it to take effect. Larger context windows use more GPU memory.
+
 ---
 
 ## 💡 Use with ROO Code (VS Code Extension)
